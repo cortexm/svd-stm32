@@ -9,8 +9,8 @@ name = "svd-stm32"
 version = "2026.12.13"
 description = "SVD (System View Description) files for STM32 microcontrollers"
 readme = "README.md"
-license = "MIT AND BSD-3-Clause"
-license-files = ["LICENSE", "svd_stm32/*/LICENSE.md"]
+license = "MIT AND Apache-2.0 AND BSD-3-Clause"
+license-files = ["LICENSE", "svd_stm32/*/LICENSE*"]
 requires-python = ">=3.9"
 authors = [
     { name = "Pavel Revak", email = "pavel.revak@gmail.com" }
@@ -34,4 +34,4 @@ stm32 = "svd_stm32"
 include = ["svd_stm32*"]
 
 [tool.setuptools.package-data]
-"*" = ["sources.json", "*.svd", "LICENSE.md"]
+"*" = ["sources.json", "*.svd", "LICENSE*"]

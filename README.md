@@ -5,8 +5,13 @@ for Python. SVD files describe peripherals, registers and bit fields of
 MCU, they are used by [pyswd](https://github.com/cortexm/pyswd) to access
 registers by name.
 
-SVD files are from STMicroelectronics without changes, source and version
+SVD files are from STMicroelectronics without changes, they are taken from
+CMSIS device family packs (DFP) on ST pack server
+(`https://developer.st.com/st-pack-server/api/v1/pack/`). Pack and version
 of each series is in [svd_stm32/sources.json](svd_stm32/sources.json).
+
+Series: STM32C0, C5, F0, F1, F2, F3, F4, F7, G0, G4, G5, H5, H7, H7P, L0,
+L1, L4, L5, N6, U0, U3, U5, WB, WB0, WBA, WL (213 SVD files).
 
 ## Installation
 
@@ -28,7 +33,7 @@ pip install svd-stm32
 - `svd_names()` - dict of all SVD names (upper case) and their series
 - `open_svd(name)` - open SVD file by name (case insensitive), returns
   binary file object
-- `sources()` - source URL and version of each series
+- `sources()` - pack name and version of each series
 
 Package is registered in entry point group `cortexm.svd`, so tools can find
 all installed SVD packages (also for other vendors):
@@ -40,7 +45,7 @@ all installed SVD packages (also for other vendors):
 
 ## Size
 
-SVD files are large XML files, in built package (wheel) they are
+SVD files are large XML files (~1 GB), in built package (wheel) they are
 compressed with xz (~60x smaller) and decompressed on open. In git
 repository they are plain, so changes between versions are visible.
 
@@ -50,6 +55,12 @@ Version is date of SVD files snapshot: `YYYY.M.D` (e.g. `2026.12.13`),
 another release in same day is `YYYY.M.D.N`.
 
 ## Update SVD files
+
+Check new versions on ST pack server:
+
+```
+python3 tools/update.py --latest
+```
 
 Change version in `svd_stm32/sources.json` (or add new series) and run:
 
@@ -77,5 +88,12 @@ Tag must match version in `pyproject.toml`, otherwise nothing is published.
 
 ## License
 
-SVD files: BSD-3-Clause, STMicroelectronics (`LICENSE.md` in directory of
-each series). Python code and build scripts: MIT.
+SVD files are from STMicroelectronics:
+
+- license of each SVD file is in its header: Apache-2.0
+- files without license header (STM32H7P) are under license of their pack:
+  BSD-3-Clause
+- license of whole pack (it contains also headers, flash algorithms, ...)
+  is in `LICENSE.md` or `LICENSE.txt` in directory of each series
+
+Python code and build scripts: MIT.

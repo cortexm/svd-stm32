@@ -1,7 +1,8 @@
 MIT License (Python code and build scripts)
 
-SVD files are from STMicroelectronics under BSD-3-Clause license,
-see LICENSE.md in directory of each series.
+SVD files are from STMicroelectronics, license of each SVD file is in its
+header (Apache-2.0), files without license header are under license of
+their pack (BSD-3-Clause), see README.md.
 
 Copyright (c) 2026 Pavel Revak
 
