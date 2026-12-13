@@ -66,6 +66,14 @@ jobs:
               assert root.tag == 'device', name
               print(f"{name}: {root.findtext('name')}")
           print(f"{len(names)} SVD files OK")
+          devices = svd_stm32.devices()
+          for device, cores in devices.items():
+              for core, info in cores.items():
+                  assert info['svd'] in names, (device, core, info)
+          assert svd_stm32.svd_for_device('STM32H743xI') == 'STM32H743'
+          assert svd_stm32.svd_for_device(
+              'STM32H745BG', 'Cortex-M4') == 'STM32H745_CM4'
+          print(f"{len(devices)} devices OK")
           EOF
 
       - uses: actions/upload-artifact@v7

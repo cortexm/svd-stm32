@@ -1,0 +1,18 @@
+{
+"STM32H7P4IG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4II": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4QG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4QI": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4VG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4VI": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4ZG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P4ZI": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P4"}},
+"STM32H7P5IG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5II": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5QG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5QI": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5VG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5VI": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5ZG": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}},
+"STM32H7P5ZI": {"Cortex-M7": {"ap": 1, "svd": "STM32H7P5"}}
+}

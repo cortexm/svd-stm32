@@ -3,7 +3,9 @@
 SVD files are taken from CMSIS device family packs (DFP) on ST pack
 server, list of SVD files and license file are read from pack
 description (.pdsc). Existing SVD and license files of series are replaced
-(SVD files removed from pack are deleted).
+(SVD files removed from pack are deleted). devices.json in directory of
+series lists cores of each device with its SVD and access port (from
+pack description).
 
 Usage:
     python3 tools/update.py [SERIES ...]
@@ -27,6 +29,7 @@ PACKAGE_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     'svd_stm32')
 SOURCES_FILE = os.path.join(PACKAGE_DIR, 'sources.json')
+DEVICES_FILE = 'devices.json'
 
 
 def get(url):
@@ -51,6 +54,70 @@ def svd_paths(pdsc):
     return sorted({
         debug.get('svd').replace('\\', '/')
         for debug in pdsc.iter('debug') if debug.get('svd')})
+
+
+def svd_stem(path):
+    """SVD name from path in pack: 'SVD/STM32H743.svd' -> 'STM32H743'"""
+    return os.path.splitext(os.path.basename(path.replace('\\', '/')))[0]
+
+
+def device_cores(pdsc):
+    """Cores of each device with SVD name and access port
+
+    Processors and debug descriptions are inherited from family through
+    subfamily and device to variant, debug can be for one processor
+    (Pname) or for all.
+
+    Return:
+        dict: {device: {core: {'svd': name, 'ap': number}}}
+    """
+    devices = {}
+
+    def cores(processors, debugs):
+        result = {}
+        for pname, core in processors.items():
+            # element without children is false: no `or`
+            debug = debugs.get(pname)
+            if debug is None:
+                debug = debugs.get('')
+            if debug is None:
+                continue
+            svd = debug.get('svd')
+            if not svd:
+                continue
+            info = {'svd': svd_stem(svd)}
+            if debug.get('__ap') is not None:
+                info['ap'] = int(debug.get('__ap'), 0)
+            result[core] = info
+        return result
+
+    def walk(element, processors, debugs, device_name):
+        processors = dict(processors)
+        debugs = dict(debugs)
+        for processor in element.findall('processor'):
+            processors[processor.get('Pname', '')] = processor.get('Dcore')
+        for debug in element.findall('debug'):
+            if debug.get('svd'):
+                debugs[debug.get('Pname', '')] = debug
+        if element.tag == 'device':
+            device_name = element.get('Dname')
+        if device_name:
+            # variant adds its cores into its device
+            device = devices.setdefault(device_name, {})
+            for core, info in cores(processors, debugs).items():
+                if device.get(core, info) != info:
+                    raise ValueError(
+                        f"{device_name}: different SVD for {core}:"
+                        f" {device[core]} and {info}")
+                device[core] = info
+        for child in element:
+            if child.tag in ('subFamily', 'device', 'variant'):
+                walk(child, processors, debugs, device_name)
+
+    for family in pdsc.iter('family'):
+        walk(family, {}, {}, None)
+    devices = {name: cores_ for name, cores_ in devices.items() if cores_}
+    return {name.upper(): devices[name] for name in sorted(devices)}
 
 
 def update_series(series, source):
@@ -82,8 +149,23 @@ def update_series(series, source):
             with open(out_path, 'wb') as out_file:
                 out_file.write(content)
             total += len(content)
+    devices = device_cores(pdsc)
+    svd_stems = {svd_stem(path) for path in paths}
+    for name, cores in devices.items():
+        for core, info in cores.items():
+            if info['svd'] not in svd_stems:
+                raise ValueError(f"{name} {core}: missing SVD {info['svd']}")
+    with open(
+            os.path.join(series_dir, DEVICES_FILE), 'w',
+            encoding='utf-8') as devices_file:
+        # one device per line: readable diff between versions
+        devices_file.write('{\n')
+        devices_file.write(',\n'.join(
+            f"{json.dumps(name)}: {json.dumps(cores, sort_keys=True)}"
+            for name, cores in devices.items()))
+        devices_file.write('\n}\n')
     print(
-        f"{series} {version}: {len(paths)} SVD files,"
+        f"{series} {version}: {len(paths)} SVD files, {len(devices)} devices,"
         f" {total / 1e6:.1f} MB (pack {len(data) / 1e6:.1f} MB)")
 
 

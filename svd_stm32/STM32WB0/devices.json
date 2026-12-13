@@ -1,0 +1,10 @@
+{
+"STM32WB05KZ": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB05"}},
+"STM32WB05TZ": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB05"}},
+"STM32WB06CC": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB06"}},
+"STM32WB06KC": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB06"}},
+"STM32WB07CC": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB07"}},
+"STM32WB07KC": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB07"}},
+"STM32WB09KE": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB09"}},
+"STM32WB09TE": {"Cortex-M0+": {"ap": 0, "svd": "STM32WB09"}}
+}

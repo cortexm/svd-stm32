@@ -1,0 +1,20 @@
+{
+"STM32WB10CC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB10_CM4"}},
+"STM32WB15CC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB15_CM4"}},
+"STM32WB1MMC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB15_CM4"}},
+"STM32WB30CE": {"Cortex-M4": {"ap": 0, "svd": "STM32WB30_CM4"}},
+"STM32WB35CC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB35_CM4"}},
+"STM32WB35CE": {"Cortex-M4": {"ap": 0, "svd": "STM32WB35_CM4"}},
+"STM32WB50CG": {"Cortex-M4": {"ap": 0, "svd": "STM32WB50_CM4"}},
+"STM32WB55CC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55CE": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55CG": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55RC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55RE": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55RG": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55VC": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55VE": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55VG": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB55VY": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}},
+"STM32WB5MMG": {"Cortex-M4": {"ap": 0, "svd": "STM32WB55_CM4"}}
+}

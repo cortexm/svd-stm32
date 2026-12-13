@@ -34,6 +34,21 @@ pip install svd-stm32
 - `open_svd(name)` - open SVD file by name (case insensitive), returns
   binary file object
 - `sources()` - pack name and version of each series
+- `devices()` - cores of all devices with SVD name and access port (AP):
+  `{device: {core: {'svd': name, 'ap': number}}}`
+- `find_devices(pattern)` - devices matching name or its begin, case
+  insensitive, lower case `x` is wildcard (`'STM32H743xI'`)
+- `svd_for_device(name, core=None)` - SVD name for device, core is needed
+  for multi-core devices
+
+```Python
+>>> svd_stm32.svd_for_device('STM32H743ZI')
+'STM32H743'
+>>> svd_stm32.devices()['STM32H745BG']
+{'Cortex-M4': {'ap': 3, 'svd': 'STM32H745_CM4'}, 'Cortex-M7': {'ap': 0, 'svd': 'STM32H745_CM7'}}
+>>> svd_stm32.svd_for_device('STM32H745BG', 'Cortex-M4')
+'STM32H745_CM4'
+```
 
 Package is registered in entry point group `cortexm.svd`, so tools can find
 all installed SVD packages (also for other vendors):

@@ -34,4 +34,4 @@ stm32 = "svd_stm32"
 include = ["svd_stm32*"]
 
 [tool.setuptools.package-data]
-"*" = ["sources.json", "*.svd", "LICENSE*"]
+"*" = ["*.json", "*.svd", "LICENSE*"]

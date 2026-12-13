@@ -1,0 +1,19 @@
+{
+"STM32L552CC": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552CE": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552ME": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552QC": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552QE": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552RC": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552RE": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552VC": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552VE": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552ZC": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L552ZE": {"Cortex-M33": {"ap": 0, "svd": "STM32L552"}},
+"STM32L562CE": {"Cortex-M33": {"ap": 0, "svd": "STM32L562"}},
+"STM32L562ME": {"Cortex-M33": {"ap": 0, "svd": "STM32L562"}},
+"STM32L562QE": {"Cortex-M33": {"ap": 0, "svd": "STM32L562"}},
+"STM32L562RE": {"Cortex-M33": {"ap": 0, "svd": "STM32L562"}},
+"STM32L562VE": {"Cortex-M33": {"ap": 0, "svd": "STM32L562"}},
+"STM32L562ZE": {"Cortex-M33": {"ap": 0, "svd": "STM32L562"}}
+}
