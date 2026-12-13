@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svd-stm32"
+# date of SVD files snapshot: YYYY.M.D (PEP 440, no leading zeros),
+# another release in same day: YYYY.M.D.N
+version = "2026.12.13"
+description = "SVD (System View Description) files for STM32 microcontrollers"
+readme = "README.md"
+license = "MIT AND BSD-3-Clause"
+license-files = ["LICENSE", "svd_stm32/*/LICENSE.md"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Pavel Revak", email = "pavel.revak@gmail.com" }
+]
+keywords = ["SVD", "CMSIS", "STM32", "CORTEX-M", "ARM", "registers"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Embedded Systems",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/cortexm/svd-stm32"
+
+[project.entry-points."cortexm.svd"]
+stm32 = "svd_stm32"
+
+# directories of series are data-only (namespace) packages
+[tool.setuptools.packages.find]
+include = ["svd_stm32*"]
+
+[tool.setuptools.package-data]
+"*" = ["sources.json", "*.svd", "LICENSE.md"]

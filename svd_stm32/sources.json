@@ -1,0 +1,14 @@
+{
+    "STM32C5": {
+        "url": "https://github.com/STMicroelectronics/stm32c5xx-dfp",
+        "version": "2.2.0"
+    },
+    "STM32G5": {
+        "url": "https://github.com/STMicroelectronics/stm32g5xx-dfp",
+        "version": "2.0.0"
+    },
+    "STM32H7P": {
+        "url": "https://github.com/STMicroelectronics/stm32h7pxx-dfp",
+        "version": "2.0.0"
+    }
+}
