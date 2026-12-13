@@ -1,0 +1,90 @@
+# Build and test package on every push, publish to PyPI on pushed version tag
+#
+# Release:
+#   1. set version in pyproject.toml (date: YYYY.M.D), commit
+#   2. git tag v2026.12.13
+#   3. git push origin main v2026.12.13
+#
+# PyPI trusted publishing (no token): PyPI project svd-stm32 -> Publishing:
+# owner cortexm, repository svd-stm32, workflow release.yml, environment pypi
+
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Check tag matches version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python3 - <<'EOF'
+          import os, sys, tomllib
+          with open('pyproject.toml', 'rb') as f:
+              version = tomllib.load(f)['project']['version']
+          tag = os.environ['GITHUB_REF'].removeprefix('refs/tags/v')
+          if tag != version:
+              sys.exit(f"tag v{tag} does not match version {version}")
+          print(f"version {version}")
+          EOF
+
+      - name: Build
+        run: |
+          python3 -m pip install --upgrade build twine
+          python3 -m build
+          python3 -m twine check --strict dist/*
+          ls -la dist/
+
+      - name: Test installed wheel
+        run: |
+          python3 -m venv /tmp/venv-test
+          /tmp/venv-test/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/venv-test/bin/python -I - <<'EOF'
+          import xml.etree.ElementTree as ET
+          from importlib.metadata import entry_points
+          mods = [ep.load() for ep in entry_points(group='cortexm.svd')]
+          assert [m.__name__ for m in mods] == ['svd_stm32'], mods
+          import svd_stm32
+          names = svd_stm32.svd_names()
+          series = svd_stm32.sources()
+          assert names and set(names.values()) == set(series), series
+          for name in sorted(names):
+              with svd_stm32.open_svd(name) as svd_file:
+                  root = ET.parse(svd_file).getroot()
+              assert root.tag == 'device', name
+              print(f"{name}: {root.findtext('name')}")
+          print(f"{len(names)} SVD files OK")
+          EOF
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

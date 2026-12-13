@@ -63,6 +63,18 @@ python3 tools/update.py [SERIES ...]
 python3 -m build
 ```
 
+## Release
+
+GitHub Actions (`.github/workflows/release.yml`) builds and tests package
+on every push, on pushed tag `v{version}` it is published to PyPI (trusted
+publishing, environment `pypi`):
+
+1. set version in `pyproject.toml`, commit
+2. `git tag v2026.12.13`
+3. `git push origin main v2026.12.13`
+
+Tag must match version in `pyproject.toml`, otherwise nothing is published.
+
 ## License
 
 SVD files: BSD-3-Clause, STMicroelectronics (`LICENSE.md` in directory of
