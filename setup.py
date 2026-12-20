@@ -1,37 +1,48 @@
-"""Build: SVD files are compressed with xz in built package
+"""Build: corrected SVD files are built from originals and patches
+
+Original SVD files (svd/) are patched (patches/, svd-patch) by
+tools/build_svd.py: built package gets compressed SVD files (.svd.xz),
+editable install gets plain SVD files in source tree (svd_stm32/, ignored
+by git).
 
 All metadata are in pyproject.toml
 """
 
-import lzma
 import os
+import sys
 
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
-SVD_SUFFIX = '.svd'
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+PACKAGE = 'svd_stm32'
 
 
-class BuildPyCompressSvd(build_py):
-    """build_py which replaces SVD files with .svd.xz"""
+def _build_svd():
+    sys.path.insert(0, os.path.join(ROOT_DIR, 'tools'))
+    import build_svd
+    return build_svd
 
-    def build_package_data(self):
-        super().build_package_data()
-        for _, _, build_dir, filenames in self.data_files:
-            for filename in filenames:
-                if not filename.endswith(SVD_SUFFIX):
-                    continue
-                path = os.path.join(build_dir, filename)
-                with open(path, 'rb') as src:
-                    data = src.read()
-                with open(path + '.xz', 'wb') as dst:
-                    dst.write(lzma.compress(data, preset=9))
-                os.remove(path)
+
+class BuildPySvd(build_py):
+    """build_py which adds corrected SVD files into package"""
+
+    def run(self):
+        super().run()
+        build_svd = _build_svd()
+        if self.editable_mode:
+            # package data are used from source tree
+            build_svd.build(os.path.join(ROOT_DIR, PACKAGE), ROOT_DIR)
+            self._svd_outputs = []
+        else:
+            self._svd_outputs = build_svd.build(
+                os.path.join(self.build_lib, PACKAGE), ROOT_DIR,
+                compress=True)
 
     def get_outputs(self, include_bytecode=True):
-        return [
-            path + '.xz' if path.endswith(SVD_SUFFIX) else path
-            for path in super().get_outputs(include_bytecode)]
+        return (
+            super().get_outputs(include_bytecode)
+            + getattr(self, '_svd_outputs', []))
 
 
-setup(cmdclass={'build_py': BuildPyCompressSvd})
+setup(cmdclass={'build_py': BuildPySvd})

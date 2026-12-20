@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools>=77"]
+# svd-patch: SVD files are patched in build (tools/build_svd.py)
+requires = ["setuptools>=77", "svd-patch>=0.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,7 +11,7 @@ version = "2026.12.13"
 description = "SVD (System View Description) files for STM32 microcontrollers"
 readme = "README.md"
 license = "MIT AND Apache-2.0 AND BSD-3-Clause"
-license-files = ["LICENSE", "svd_stm32/*/LICENSE*"]
+license-files = ["LICENSE", "svd/*/LICENSE*"]
 requires-python = ">=3.9"
 authors = [
     { name = "Pavel Revak", email = "pavel.revak@gmail.com" }
@@ -33,5 +34,9 @@ stm32 = "svd_stm32"
 [tool.setuptools.packages.find]
 include = ["svd_stm32*"]
 
+# SVD files are added by build (setup.py), not as package data
 [tool.setuptools.package-data]
-"*" = ["*.json", "*.svd", "LICENSE*"]
+"*" = ["*.json"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.svd"]

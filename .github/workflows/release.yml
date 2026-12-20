@@ -74,6 +74,17 @@ jobs:
           assert svd_stm32.svd_for_device(
               'STM32H745BG', 'Cortex-M4') == 'STM32H745_CM4'
           print(f"{len(devices)} devices OK")
+          # patched SVD: register with read side effect has readAction
+          with svd_stm32.open_svd('STM32H743') as svd_file:
+              root = ET.parse(svd_file).getroot()
+          usart1 = next(
+              p for p in root.iter('peripheral')
+              if p.findtext('name') == 'USART1')
+          rdr = next(
+              r for r in usart1.iter('register')
+              if r.findtext('name') == 'RDR')
+          assert rdr.findtext('readAction') == 'modify'
+          print("patched readAction OK")
           EOF
 
       - uses: actions/upload-artifact@v7

@@ -2,10 +2,14 @@
 
 SVD files are taken from CMSIS device family packs (DFP) on ST pack
 server, list of SVD files and license file are read from pack
-description (.pdsc). Existing SVD and license files of series are replaced
-(SVD files removed from pack are deleted). devices.json in directory of
-series lists cores of each device with its SVD and access port (from
+description (.pdsc). Original SVD and license files are stored in
+svd/<SERIES>/ without changes, existing files of series are replaced (SVD
+files removed from pack are deleted). devices.json in package directory
+of series lists cores of each device with its SVD and access port (from
 pack description).
+
+Corrected SVD files are built from originals and patches by
+tools/build_svd.py.
 
 Usage:
     python3 tools/update.py [SERIES ...]
@@ -25,9 +29,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 PACK_SERVER = 'https://developer.st.com/st-pack-server/api/v1/pack/'
-PACKAGE_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    'svd_stm32')
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PACKAGE_DIR = os.path.join(ROOT_DIR, 'svd_stm32')
+SVD_DIR = os.path.join(ROOT_DIR, 'svd')
 SOURCES_FILE = os.path.join(PACKAGE_DIR, 'sources.json')
 DEVICES_FILE = 'devices.json'
 
@@ -136,7 +140,7 @@ def update_series(series, source):
         if not paths:
             raise ValueError(f"{series}: no SVD files in {pack} {version}")
         license_path = pdsc.findtext('license')
-        series_dir = os.path.join(PACKAGE_DIR, series)
+        series_dir = os.path.join(SVD_DIR, series)
         os.makedirs(series_dir, exist_ok=True)
         for name in os.listdir(series_dir):
             if name.lower().endswith('.svd') or name.startswith('LICENSE'):
@@ -155,8 +159,10 @@ def update_series(series, source):
         for core, info in cores.items():
             if info['svd'] not in svd_stems:
                 raise ValueError(f"{name} {core}: missing SVD {info['svd']}")
+    package_dir = os.path.join(PACKAGE_DIR, series)
+    os.makedirs(package_dir, exist_ok=True)
     with open(
-            os.path.join(series_dir, DEVICES_FILE), 'w',
+            os.path.join(package_dir, DEVICES_FILE), 'w',
             encoding='utf-8') as devices_file:
         # one device per line: readable diff between versions
         devices_file.write('{\n')
@@ -172,8 +178,8 @@ def update_series(series, source):
 def check_duplicates():
     """SVD names must be unique across all series"""
     names = {}
-    for series in sorted(os.listdir(PACKAGE_DIR)):
-        series_dir = os.path.join(PACKAGE_DIR, series)
+    for series in sorted(os.listdir(SVD_DIR)):
+        series_dir = os.path.join(SVD_DIR, series)
         if not os.path.isdir(series_dir) or series.startswith('_'):
             continue
         for name in os.listdir(series_dir):
@@ -190,7 +196,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__.splitlines()[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog='\n'.join(__doc__.splitlines()[6:]))
+        epilog='\n'.join(__doc__.splitlines()[13:]))
     parser.add_argument('series', nargs='*', help='series to update')
     parser.add_argument(
         '--latest', action='store_true',
@@ -211,6 +217,7 @@ def main():
             update_series(series, sources[series])
     if not args.latest:
         check_duplicates()
+        print("Build corrected SVD files: python3 tools/build_svd.py")
 
 
 if __name__ == '__main__':
