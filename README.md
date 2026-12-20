@@ -122,7 +122,7 @@ registers).
 ## Build
 
 Corrected SVD files are built from `svd/` and `patches/` by
-`tools/build_svd.py` (needs svd-patch, Python 3.11+), all files in
+`tools/build_svd.py` (needs svd-patch, Python 3.13+), all files in
 parallel:
 
 ```
@@ -137,15 +137,16 @@ patches.
 
 ## Release
 
-GitHub Actions (`.github/workflows/release.yml`) builds and tests package
-on every push, on pushed tag `v{version}` it is published to PyPI (trusted
-publishing, environment `pypi`):
+GitHub Actions build and check package on every push (`tests.yml`),
+published release on GitHub is built, checked and uploaded to PyPI
+(`publish.yml`, trusted publishing, environment `pypi`):
 
-1. set version in `pyproject.toml`, commit
-2. `git tag v2026.12.13`
-3. `git push origin main v2026.12.13`
+1. set version in `pyproject.toml`, commit, push
+2. publish release on GitHub with tag `v{version}` (e.g. `v2026.12.20`)
 
 Tag must match version in `pyproject.toml`, otherwise nothing is published.
+Check of installed package: `python3 -I tools/check_package.py` (outside
+of source tree).
 
 ## License
 

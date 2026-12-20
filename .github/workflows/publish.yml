@@ -1,0 +1,51 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # checkout of private repository
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Check tag matches version
+        run: |
+          python - <<'EOF'
+          import os, sys, tomllib
+          with open('pyproject.toml', 'rb') as f:
+              version = tomllib.load(f)['project']['version']
+          tag = os.environ['GITHUB_REF'].removeprefix('refs/tags/v')
+          if tag != version:
+              sys.exit(f"tag v{tag} does not match version {version}")
+          print(f"version {version}")
+          EOF
+
+      - name: Build package
+        run: |
+          pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+
+      - name: Check installed package
+        run: |
+          python -m venv /tmp/venv-test
+          /tmp/venv-test/bin/pip install dist/*.whl
+          cp tools/check_package.py /tmp/
+          cd /tmp
+          /tmp/venv-test/bin/python -I check_package.py
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
