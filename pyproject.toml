@@ -12,7 +12,8 @@ description = "SVD (System View Description) files for STM32 microcontrollers"
 readme = "README.md"
 license = "MIT AND Apache-2.0 AND BSD-3-Clause"
 license-files = ["LICENSE", "svd/*/LICENSE*"]
-requires-python = ">=3.9"
+# minimum: Python of Debian stable (Debian 13: 3.13)
+requires-python = ">=3.13"
 authors = [
     { name = "Pavel Revak", email = "pavel.revak@gmail.com" }
 ]
