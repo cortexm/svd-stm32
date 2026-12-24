@@ -1,7 +1,1 @@
 __pycache__/
-*.egg-info/
-build/
-dist/
-# corrected SVD files built for editable install (tools/build_svd.py)
-svd_stm32/*/*.svd
-svd_stm32/*/*.svd.xz

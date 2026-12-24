@@ -1,4 +1,0 @@
-# source distribution: original SVD files, patches and build script
-graft svd
-graft patches
-include tools/build_svd.py
